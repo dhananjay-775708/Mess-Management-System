@@ -14,6 +14,7 @@ import {
   Building
 } from 'lucide-react';
 import { Mess } from '../../types';
+import { EmptyState } from '../../components/common/StateViews';
 
 export const ExploreMessesPage: React.FC = () => {
   const {
@@ -22,12 +23,14 @@ export const ExploreMessesPage: React.FC = () => {
     setPublicPage,
     compareMessIds,
     toggleCompareMess,
-    openJoinAgreement
+    openJoinAgreement,
+    exploreSearch: searchQuery,
+    setExploreSearch: setSearchQuery,
+    exploreArea: selectedArea,
+    setExploreArea: setSelectedArea,
+    exploreFoodType: selectedFoodType,
+    setExploreFoodType: setSelectedFoodType,
   } = useApp();
-
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedArea, setSelectedArea] = useState<string>('All');
-  const [selectedFoodType, setSelectedFoodType] = useState<string>('All');
   const [requiredMeals, setRequiredMeals] = useState<('Breakfast' | 'Lunch' | 'Dinner')[]>([]);
   const [maxFee, setMaxFee] = useState<number>(3000);
   const [minRating, setMinRating] = useState<number>(0);
@@ -306,14 +309,12 @@ export const ExploreMessesPage: React.FC = () => {
           <div className="flex-1">
             {viewMode === 'list' ? (
               filteredMesses.length === 0 ? (
-                <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
-                  <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                  <h3 className="font-bold text-base text-slate-900">No Messes Found</h3>
-                  <p className="text-xs text-slate-500 mt-1">Try resetting filters to view all 6 official messes.</p>
-                  <button onClick={resetFilters} className="mt-4 px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">
-                    Reset All Filters
-                  </button>
-                </div>
+                <EmptyState
+                  title="No Messes Found"
+                  description="Try adjusting or resetting your filters to view all 6 official Shirpur messes."
+                  actionLabel="Reset All Filters"
+                  onAction={resetFilters}
+                />
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {filteredMesses.map((mess) => {

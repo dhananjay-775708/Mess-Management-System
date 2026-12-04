@@ -26,7 +26,8 @@ import {
   AuditLogEntry,
   SupportTicket,
   MealPreBooking,
-  MenuHistoryItem
+  MenuHistoryItem,
+  DayMenu
 } from '../types';
 import {
   INITIAL_MESSES,
@@ -150,6 +151,14 @@ interface AppContextType {
   toggleCompareMess: (messId: string) => void;
   clearCompare: () => void;
 
+  // Shared Explore Filters (Synced from Landing Search)
+  exploreSearch: string;
+  setExploreSearch: (val: string) => void;
+  exploreArea: string;
+  setExploreArea: (val: string) => void;
+  exploreFoodType: string;
+  setExploreFoodType: (val: string) => void;
+
   // Modals
   authModalOpen: boolean;
   setAuthModalOpen: (open: boolean) => void;
@@ -184,6 +193,7 @@ interface AppContextType {
   toggleMealSkip: (mealType: 'breakfast' | 'lunch' | 'dinner') => void;
   todayMealStatus: { breakfast: boolean; lunch: boolean; dinner: boolean };
   createPreBooking: (date: string, meal: 'Breakfast' | 'Lunch' | 'Dinner', preference: string, guestCount: number) => void;
+  cancelPreBooking: (bookingId: string) => void;
   payBillSuccess: (
     billId: string,
     method: 'UPI' | 'Debit Card' | 'Credit Card' | 'Net Banking',
@@ -225,6 +235,9 @@ interface AppContextType {
   updateComplaintStatus: (complaintId: string, status: Complaint['status'], reply?: string, internalNote?: string) => void;
   replyToReview: (reviewId: string, reply: string) => void;
   updateTodayMenu: (category: 'breakfast' | 'lunch' | 'dinner', items: string[]) => void;
+  updateWeeklyMenu: (day: DayMenu['day'], category: 'breakfast' | 'lunch' | 'dinner', items: string[]) => void;
+  addMenuPhoto: (photoUrl: string) => void;
+  markBillOverdue: (billId: string) => void;
   sendFeeReminder: (billId: string) => void;
   approveCheckoutRequest: (checkoutId: string) => void;
   rejectCheckoutRequest: (checkoutId: string) => void;
@@ -337,6 +350,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [compareMessIds, setCompareMessIds] = useState<string[]>([]);
+  const [exploreSearch, setExploreSearch] = useState<string>('');
+  const [exploreArea, setExploreArea] = useState<string>('All');
+  const [exploreFoodType, setExploreFoodType] = useState<string>('All');
   const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
   const [authMode, setAuthMode] = useState<'login' | 'register' | 'otp' | 'forgot' | 'reset' | 'onboarding' | 'register-mess'>('login');
   const [authRole, setAuthRole] = useState<'student' | 'admin' | 'superadmin'>('student');
@@ -521,6 +537,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       title: 'Meal Pre-booked ✓',
       message: `${meal} pre-booked for ${date}${guestCount > 0 ? ` (+${guestCount} guest)` : ''}.`,
     });
+  };
+
+  const cancelPreBooking = (bookingId: string) => {
+    setPreBookings((prev) =>
+      prev.map((pb) => (pb.id === bookingId ? { ...pb, status: 'Cancelled' } : pb))
+    );
+    addToast({ type: 'info', title: 'Pre-booking Cancelled', message: 'Your meal pre-booking was cancelled.' });
   };
 
   const payBillSuccess = (
@@ -1411,6 +1434,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     addToast({ type: 'success', title: 'Menu Published', message: `Today's ${category} menu updated.` });
   };
 
+  const updateWeeklyMenu = (day: DayMenu['day'], category: 'breakfast' | 'lunch' | 'dinner', items: string[]) => {
+    setMesses((prev) =>
+      prev.map((m) =>
+        m.id === adminMessId
+          ? {
+              ...m,
+              weeklyMenu: m.weeklyMenu.map((d) => (d.day === day ? { ...d, [category]: items } : d)),
+            }
+          : m
+      )
+    );
+    appendAuditLog(adminMessId, `Updated Weekly Menu (${day} ${category})`, 'Menu', 'Previous dishes', items.join(', '));
+    addToast({ type: 'success', title: 'Weekly Menu Saved', message: `Updated ${day} ${category} schedule for ${adminMess.name}.` });
+  };
+
+  const addMenuPhoto = (photoUrl: string) => {
+    if (!photoUrl.trim()) return;
+    setMesses((prev) =>
+      prev.map((m) => (m.id === adminMessId ? { ...m, menuPhotos: [photoUrl.trim(), ...m.menuPhotos] } : m))
+    );
+    addToast({ type: 'success', title: 'Photo Added', message: 'Menu photo added to gallery.' });
+  };
+
+  const markBillOverdue = (billId: string) => {
+    setBills((prev) => prev.map((b) => (b.id === billId && b.status === 'pending' ? { ...b, status: 'overdue' } : b)));
+    addToast({ type: 'warning', title: 'Marked Overdue', message: 'Invoice status updated to Overdue.' });
+  };
+
   const sendFeeReminder = (billId: string) => {
     const targetBill = bills.find((b) => b.id === billId);
     if (!targetBill) return;
@@ -1633,6 +1684,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         compareMessIds,
         toggleCompareMess,
         clearCompare,
+        exploreSearch,
+        setExploreSearch,
+        exploreArea,
+        setExploreArea,
+        exploreFoodType,
+        setExploreFoodType,
         authModalOpen,
         setAuthModalOpen,
         authMode,
@@ -1659,6 +1716,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleMealSkip,
         todayMealStatus,
         createPreBooking,
+        cancelPreBooking,
         payBillSuccess,
         submitComplaint,
         submitReview,
@@ -1690,6 +1748,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateComplaintStatus,
         replyToReview,
         updateTodayMenu,
+        updateWeeklyMenu,
+        addMenuPhoto,
+        markBillOverdue,
         sendFeeReminder,
         approveCheckoutRequest,
         rejectCheckoutRequest,

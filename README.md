@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
@@ -30,3 +31,7 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+=======
+# Mess-Management-System
+A React-based web application developed to provide a user-friendly interface and responsive experience. Built using modern web technologies with a focus on clean design, reusable components, and efficient functionality.
+>>>>>>> 25fac01daacb6d390e261e2ea4ad3222ab6abea4

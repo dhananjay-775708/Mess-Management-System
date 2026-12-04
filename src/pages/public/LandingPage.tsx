@@ -24,12 +24,14 @@ export const LandingPage: React.FC = () => {
     setAuthMode,
     setAuthRole,
     setCurrentRole,
-    openJoinAgreement
+    openJoinAgreement,
+    exploreSearch: searchQuery,
+    setExploreSearch: setSearchQuery,
+    exploreArea: selectedArea,
+    setExploreArea: setSelectedArea,
+    exploreFoodType: selectedFoodType,
+    setExploreFoodType: setSelectedFoodType,
   } = useApp();
-
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedArea, setSelectedArea] = useState('All');
-  const [selectedFoodType, setSelectedFoodType] = useState('All');
 
   const previewMess = messes[0]; // Ujwal Mess
 
