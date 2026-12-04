@@ -1231,7 +1231,7 @@ export const INITIAL_INVENTORY: InventoryItem[] = [
   { id: 'inv-3', messId: 'mess-1', name: 'Toor & Moong Dal', category: 'Dal', quantity: 24, unit: 'kg', minStock: 30, supplierName: 'Mahalaxmi Traders, Shirpur', supplierPhone: '+91 98230 11200', lastPurchasedDate: '2026-11-20', dailyUsage: 8 },
   { id: 'inv-4', messId: 'mess-1', name: 'Refined Cooking Oil', category: 'Oil', quantity: 18, unit: 'Litres', minStock: 25, supplierName: 'Khandesh Oil Depot', supplierPhone: '+91 94222 33110', lastPurchasedDate: '2026-11-25', dailyUsage: 6 },
   { id: 'inv-5', messId: 'mess-1', name: 'Commercial Gas Cylinders (19kg)', category: 'Gas cylinders', quantity: 5, unit: 'Cylinders', minStock: 3, supplierName: 'Shirpur Gas Agency', supplierPhone: '+91 97650 88211', lastPurchasedDate: '2026-12-03', dailyUsage: 0.8 },
-  { id: 'inv-6', messId: 'mess-1', name: 'Turmeric, Chilli & Garam Masala', category: 'Spices', quantity: 12, unit: 'kg', minStock: 5, supplierName: 'Annapurna Masala Mart', supplierPhone: '+91 98231 55411', lastPurchasedDate: '2026-11-18', dailyUsage: 0.7 },
+  { id: 'inv-6', messId: 'mess-1', name: 'Turmeric, Chilli & Garam Masala', category: 'Spices', quantity: 12, unit: 'kg', minStock: 5, supplierName: 'Khandesh Masala Mart', supplierPhone: '+91 98231 55411', lastPurchasedDate: '2026-11-18', dailyUsage: 0.7 },
   { id: 'inv-7', messId: 'mess-2', name: 'Gujarati Toor Dal', category: 'Dal', quantity: 65, unit: 'kg', minStock: 25, supplierName: 'Mahalaxmi Traders', supplierPhone: '+91 98230 11200', lastPurchasedDate: '2026-12-01', dailyUsage: 10 },
 ];
 
